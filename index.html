@@ -364,6 +364,13 @@ body:has(.hero.cover) header.over+main .hero{margin-top:-69px}
   .featured .body,.featured .aside{padding:28px 22px}
   .career{padding-bottom:56px}
 }
+/* 이 페이지 공유하기 */
+.share{padding:40px 24px 48px;text-align:center}
+.share button{font:inherit;font-size:18px;font-weight:700;display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 28px;border-radius:99px;border:2px solid var(--deep);background:var(--card);color:var(--deep);cursor:pointer}
+.share button:hover{background:var(--wash)}
+.share svg{width:22px;height:22px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:100;width:max-content;max-width:calc(100% - 32px);padding:14px 22px;border-radius:12px;background:var(--ink);color:#fff;font-weight:700;text-align:center;overflow-wrap:anywhere;box-shadow:0 12px 30px rgba(43,36,32,.3)}
+.toast:empty{display:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -572,6 +579,11 @@ body:has(.hero.cover) header.over+main .hero{margin-top:-69px}
 </section>
 </main>
 
+<div class="share">
+  <button type="button" id="share"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg>이 페이지 공유하기</button>
+  <p class="toast" id="toast" role="status"></p>
+</div>
+
 <footer><div class="wrap">AI·디지털 멘토 · 강사 황영숙, 배우고 성장하는 AI에이전트쌤<br><a href="https://www.youtube.com/@%ED%94%BC%ED%81%B4%ED%8C%80%EC%9E%A5%EB%88%84%EB%A6%AC" target="_blank" rel="noopener">유튜브</a><a href="https://www.instagram.com/hys929620/" target="_blank" rel="noopener">인스타그램</a><a href="https://blog.naver.com/jyy929620" target="_blank" rel="noopener">블로그</a><br>교안의 그림과 자료 출처는 각 교안을 따릅니다.</div></footer>
 
 <script>
@@ -580,6 +592,35 @@ body:has(.hero.cover) header.over+main .hero{margin-top:-69px}
   const photo = new Image();
   photo.onload = () => { const hero = document.querySelector('.hero'); hero.style.backgroundImage = `url("${photo.src}")`; hero.classList.add('cover'); };
   photo.src = encodeURI('images/대문.jpg');
+})();
+</script>
+<script>
+// 이 페이지 공유하기: 휴대폰은 공유 창, 컴퓨터는 주소 복사
+(function(){
+  const button = document.getElementById('share'), toast = document.getElementById('toast');
+  let timer;
+  function say(text, ms){ toast.textContent = text; clearTimeout(timer); timer = setTimeout(() => toast.textContent = '', ms); }
+  function oldCopy(text){
+    const box = document.createElement('textarea');
+    box.value = text; box.readOnly = true; box.style.cssText = 'position:fixed;opacity:0';
+    document.body.append(box); box.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    box.remove(); button.focus({preventScroll:true});
+    return ok;
+  }
+  button.onclick = async () => {
+    const url = location.href;
+    if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+      try { await navigator.share({title:document.title, url}); return; }
+      catch (e) { if (e.name === 'AbortError') return; }
+    }
+    let ok = false;
+    try { await navigator.clipboard.writeText(url); ok = true; } catch (e) { ok = oldCopy(url); }
+    if (ok) say('주소가 복사되었어요', 3000);
+    else say('복사하지 못했어요. 이 주소를 길게 눌러 복사해 주세요: ' + url, 15000);
+  };
+  window.addEventListener('hashchange', () => say('', 0));
 })();
 </script>
 <script src="교안목록.js"></script>
