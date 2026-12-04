@@ -365,7 +365,10 @@ body:has(.hero.cover) header.over+main .hero{margin-top:-69px}
   .career{padding-bottom:56px}
 }
 /* 이 페이지 공유하기 */
-.share{padding:40px 24px 48px;text-align:center}
+.share{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding:40px 24px 48px;text-align:center}
+.share button[hidden]{display:none}
+.share #kakao{background:#FEE500;border-color:#FEE500;color:#191919}
+.share #kakao:hover{background:#F2DA00}
 .share button{font:inherit;font-size:18px;font-weight:700;display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 28px;border-radius:99px;border:2px solid var(--deep);background:var(--card);color:var(--deep);cursor:pointer}
 .share button:hover{background:var(--wash)}
 .share svg{width:22px;height:22px}
@@ -580,6 +583,7 @@ body:has(.hero.cover) header.over+main .hero{margin-top:-69px}
 </main>
 
 <div class="share">
+  <button type="button" id="kakao" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 3C6.5 3 2 6.5 2 10.8c0 2.8 1.9 5.2 4.7 6.6L5.600 21.300c-.1.4.3.7.7.5l4.600-3.100c.4 0 .7.1 1.100.1 5.500 0 10-3.500 10-7.800S17.500 3 12 3z"/></svg>카카오톡으로 보내기</button>
   <button type="button" id="share"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg>이 페이지 공유하기</button>
   <p class="toast" id="toast" role="status"></p>
 </div>
@@ -621,6 +625,28 @@ body:has(.hero.cover) header.over+main .hero{margin-top:-69px}
     else say('복사하지 못했어요. 이 주소를 길게 눌러 복사해 주세요: ' + url, 15000);
   };
   window.addEventListener('hashchange', () => say('', 0));
+
+  // 카카오톡으로 보내기: 카카오 JavaScript 키(공개용 키)를 씁니다. 불러오지 못하면 단추를 숨겨 둡니다.
+  const SITE = 'https://aiagentssam.github.io/', kakao = document.getElementById('kakao');
+  const sdk = document.createElement('script');
+  sdk.src = 'https://t1.kakaocdn.net/kakao_js_sdk/2.8.5/kakao.min.js';
+  sdk.integrity = 'sha384-v6JKY3z4FUkWq21oZDHZe74YvuPk/WUrVLrDHTBojHXClOSa3iXy7sCXPY1jkFbj';
+  sdk.crossOrigin = 'anonymous';
+  sdk.onload = () => {
+    if (!Kakao.isInitialized()) Kakao.init('4ae8bc60aac0fd187a41b8245b1fc44f');
+    kakao.hidden = false;
+  };
+  document.head.append(sdk);
+  kakao.onclick = () => {
+    const url = SITE + location.hash, link = {mobileWebUrl:url, webUrl:url};
+    try {
+      Kakao.Share.sendDefault({
+        objectType:'feed',
+        content:{title:document.title, description:document.querySelector('meta[name="description"]').content, imageUrl:SITE + 'images/profile.jpg', link},
+        buttons:[{title:'홈페이지 보기', link}]
+      });
+    } catch (e) { say('카카오톡을 열지 못했어요. 이 페이지 공유하기를 눌러 주세요.', 6000); }
+  };
 })();
 </script>
 <script src="교안목록.js"></script>
