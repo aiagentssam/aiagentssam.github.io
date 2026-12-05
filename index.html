@@ -402,6 +402,13 @@ body:has(.hero.cover) #gnb{text-shadow:none}
 .hero.cover .wrap{max-width:1360px}
 .hero.cover .copy{align-self:end;padding:0 0 84px}
 @media(max-width:860px){ .hero.cover .copy{padding:0 0 14px 36px} }
+/* 휴대폰 대문: 사진은 위에 얼굴을 가운데로, 글은 그 아래 */
+@media(max-width:600px){
+  .hero.cover{background-color:#1d1612;background-size:auto 480px;background-position:calc(50vw - 304px) top}
+  .hero.cover::before{background:linear-gradient(180deg,rgba(18,14,12,.45),rgba(18,14,12,0) 110px,rgba(18,14,12,0) 310px,rgba(29,22,18,.85) 405px,#1d1612 478px)}
+  .hero.cover .wrap{min-height:0;align-content:start}
+  .hero.cover .copy{align-self:start;justify-self:start;padding:390px 0 48px 12px}
+}
 </style>
 </head>
 <body>
@@ -507,7 +514,7 @@ body:has(.hero.cover) #gnb{text-shadow:none}
     <a class="back" href="#/classes">‹ 수업</a>
     <h2 tabindex="-1">스마트폰 수업</h2>
     <p class="lead">배우는 분의 속도에 맞춰 천천히 함께 눌러 봅니다.</p>
-<dl class="info"><div><dt>대상</dt><dd>스마트폰을 쓰는 어르신</dd></div><div><dt>배우는 것</dt><dd>카톡 필수 기능 20가지, 신종 사기를 알아차리고 막기</dd></div></dl><h3 class="sub">수업계획서</h3><ol class="steps"><li><h3>눈이 편해지는 기본 설정</h3><p>글자 크기, 알림 끄기, 방 고정, 방 이름 바꾸기</p></li><li><h3>말·글·소리로 소통하기</h3><p>말로 글자 쓰기, 음성메시지, 영상통화</p></li><li><h3>사진·위치·찾기 편의</h3><p>사진 보내기와 저장, 위치 보내기, QR 친구 추가</p></li><li><h3>안전·사기 예방·정리</h3><p>스미싱 차단, 송금 주의, 캐시 정리</p></li><li><h3>글자 꾸미기</h3><p>굵게, 취소선, 가려 보내기, 사진 설명</p></li></ol><h3 class="sub">수업 교안</h3><div class="rows"><a class="row" href="#/results/lessons/보이스피싱_얼굴보정_교안예시"><span><b>교안 예시: 보이스피싱 예방과 얼굴 보정</b><small>제목을 누르면 펼쳐집니다</small></span><i aria-hidden="true">›</i></a><a class="row" href="#/results/lessons/카톡20_1차시_눈이편한설정"><span><b>카톡 1차시 교안</b><small>눈이 편해지는 기본 설정</small></span><i aria-hidden="true">›</i></a></div><div class="plain"><h3>수업에서는 이렇게 바꿔 말합니다</h3><dl>
+<dl class="info"><div><dt>대상</dt><dd>스마트폰을 쓰는 어르신</dd></div><div><dt>배우는 것</dt><dd>카톡 필수 기능 20가지, 신종 사기를 알아차리고 막기</dd></div></dl><h3 class="sub">수업계획서</h3><ol class="steps"><li><h3>눈이 편해지는 기본 설정</h3><p>글자 크기, 알림 끄기, 방 고정, 방 이름 바꾸기</p></li><li><h3>말·글·소리로 소통하기</h3><p>말로 글자 쓰기, 음성메시지, 영상통화</p></li><li><h3>사진·위치·찾기 편의</h3><p>사진 보내기와 저장, 위치 보내기, QR 친구 추가</p></li><li><h3>안전·사기 예방·정리</h3><p>스미싱 차단, 송금 주의, 캐시 정리</p></li><li><h3>글자 꾸미기</h3><p>굵게, 취소선, 가려 보내기, 사진 설명</p></li></ol><h3 class="sub">수업 교안</h3><div class="rows"><a class="row" href="#/results/lessons/보이스피싱_얼굴보정_교안예시"><span><b>교안 예시: 보이스피싱 예방과 얼굴 보정</b><small>제목을 누르면 펼쳐집니다</small></span><i aria-hidden="true">›</i></a></div><div class="plain"><h3>수업에서는 이렇게 바꿔 말합니다</h3><dl>
       <div><dt>스미싱</dt><dd>문자에 붙은 링크를 눌러 속이는 사기</dd></div>
       <div><dt>UI</dt><dd>눈에 보이고 손으로 누르는 화면</dd></div>
       <div><dt>프롬프트</dt><dd>AI에게 부탁하는 말</dd></div></dl></div><div class="btns after"><a class="btn" href="#/contact">이 수업 문의하기</a><a class="btn line" href="#/classes">다른 수업 보기</a></div>
