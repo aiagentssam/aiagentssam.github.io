@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF7F2">
+<title>끊고, 확인하고, 112 — 보이스피싱 예방 · 얼굴 보정 10분</title>
+<style>
+  :root{
+    --cream:#FAF7F2;
+    --paper:#FFFFFF;
+    --orange:#E85D04;
+    --orange-2:#FF8A3D;
+    --orange-soft:#FCEADF;
+    --orange-line:#F4C6A8;
+    --ink:#2B2420;
+    --ink2:#6B6056;
+    --ink3:#9A8E82;
+    --line:#E7DDD0;
+    --green:#1E7A4F;
+    --s:2.12vmin;
+    --pad-x:clamp(16px,5vw,108px);
+    --pad-y:clamp(12px,3vh,44px);
+    --bar:clamp(48px,6.8vh,70px);
+    --radius:calc(var(--s) * 0.85);
+  }
+  @media (orientation:portrait){ :root{ --s:2.72vw; } }
+  @media (max-height:430px) and (orientation:landscape){ :root{ --s:2.7vh; --bar:44px; } }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,
+      "맑은 고딕","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR","돋움",Dotum,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    word-break:keep-all;
+    overflow:hidden;
+  }
+
+  /* ---------- 틀 ---------- */
+  #deck{position:fixed;inset:0;background:var(--cream);}
+  .slide{
+    position:absolute;inset:0;
+    display:flex;flex-direction:column;
+    padding:var(--pad-y) var(--pad-x) calc(var(--bar) + var(--pad-y));
+    overflow-y:auto;overflow-x:hidden;
+    -webkit-overflow-scrolling:touch;
+    visibility:hidden;opacity:0;z-index:1;
+    transition:opacity .16s ease;
+  }
+  .slide.on{visibility:visible;opacity:1;z-index:2;}
+  .slide::-webkit-scrollbar{width:8px;}
+  .slide::-webkit-scrollbar-thumb{background:var(--line);border-radius:8px;}
+
+  .inner{width:100%;max-width:1840px;margin:0 auto;display:flex;flex-direction:column;flex:1;min-height:0;}
+
+  /* ---------- 머리글 ---------- */
+  .hd{flex:0 0 auto;margin-bottom:calc(var(--s) * 1.15);}
+  .kick{
+    display:flex;align-items:center;gap:.55em;
+    font-size:clamp(11px,calc(var(--s) * 1.02),24px);
+    font-weight:800;letter-spacing:.02em;
+    color:var(--orange);
+  }
+  .kick::before{content:"";display:block;width:calc(var(--s) * 1.9);height:calc(var(--s) * 0.22);
+    min-width:22px;min-height:4px;background:var(--orange);border-radius:4px;}
+  h1{
+    font-size:clamp(23px,calc(var(--s) * 3.15),74px);
+    font-weight:900;line-height:1.16;letter-spacing:-0.03em;
+    margin-top:calc(var(--s) * 0.45);
+  }
+  h1 em{font-style:normal;color:var(--orange);}
+  .sub{
+    font-size:clamp(13px,calc(var(--s) * 1.42),34px);
+    font-weight:600;color:var(--ink2);line-height:1.5;
+    margin-top:calc(var(--s) * 0.5);
+  }
+
+  /* ---------- 본문 ---------- */
+  .bd{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;gap:calc(var(--s) * 1.0);min-height:0;}
+  .bd.top{justify-content:flex-start;}
+  p,li{font-size:clamp(13px,calc(var(--s) * 1.55),36px);line-height:1.55;font-weight:600;}
+  .sm{font-size:clamp(12px,calc(var(--s) * 1.2),28px);font-weight:600;color:var(--ink2);line-height:1.5;}
+  .sm b{color:var(--ink);}
+  b,strong{font-weight:900;}
+  .hl{color:var(--orange);font-weight:900;}
+  .u{box-shadow:inset 0 -0.42em 0 var(--orange-soft);}
+
+  .card{
+    background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    padding:calc(var(--s) * 1.1) calc(var(--s) * 1.25);
+    box-shadow:0 calc(var(--s) * 0.5) calc(var(--s) * 1.4) rgba(96,70,45,.07);
+  }
+  .card.warm{background:var(--orange-soft);border-color:var(--orange-line);}
+  .card.dark{background:var(--ink);border-color:var(--ink);color:var(--cream);}
+  .card.dark .sm{color:#D9CFC4;}
+  .row{display:flex;gap:calc(var(--s) * 1.0);}
+  .col{display:flex;flex-direction:column;gap:calc(var(--s) * 0.8);flex:1 1 0;min-width:0;}
+
+  .tagline{
+    display:inline-flex;align-items:center;gap:.5em;
+    background:var(--ink);color:var(--cream);
+    border-radius:999px;padding:.32em .95em;
+    font-size:clamp(11px,calc(var(--s) * 1.05),24px);font-weight:800;
+  }
+  .num{color:var(--orange);font-weight:900;font-variant-numeric:tabular-nums;}
+
+  /* ---------- 표지 ---------- */
+  .s1{background:
+      radial-gradient(120% 90% at 88% 8%, rgba(232,93,4,.13) 0%, rgba(232,93,4,0) 58%),
+      radial-gradient(90% 70% at 4% 100%, rgba(232,93,4,.07) 0%, rgba(232,93,4,0) 60%),
+      var(--cream);}
+  .s1 .inner{justify-content:center;gap:calc(var(--s) * 1.4);}
+  .s1 .title{
+    font-size:clamp(40px,calc(var(--s) * 8.4),200px);
+    font-weight:900;line-height:1.06;letter-spacing:-0.045em;
+  }
+  .s1 .title .num{letter-spacing:-0.03em;}
+  .s1 .lead{
+    font-size:clamp(15px,calc(var(--s) * 2.0),46px);
+    font-weight:700;color:var(--ink2);line-height:1.45;
+  }
+  .s1 .chips{display:flex;flex-wrap:wrap;gap:calc(var(--s) * 0.55);}
+  .s1 .chip{
+    display:inline-flex;align-items:center;gap:.5em;
+    background:var(--paper);border:2px solid var(--orange-line);color:var(--ink);
+    border-radius:999px;padding:.42em 1em;
+    font-size:clamp(12px,calc(var(--s) * 1.35),32px);font-weight:800;
+  }
+  .s1 .chip i{font-style:normal;color:var(--orange);font-weight:900;}
+  .s1 .foot{
+    margin-top:calc(var(--s) * 1.3);padding-top:calc(var(--s) * 0.9);
+    border-top:2px solid var(--ink);
+    display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.6em;
+  }
+  .s1 .brand{font-size:clamp(15px,calc(var(--s) * 1.9),44px);font-weight:900;letter-spacing:-.02em;}
+  .s1 .when{font-size:clamp(11px,calc(var(--s) * 1.1),25px);font-weight:700;color:var(--ink2);}
+  .s1 .hint{
+    margin-top:calc(var(--s) * 0.55);
+    font-size:clamp(10px,calc(var(--s) * 0.92),21px);font-weight:600;color:var(--ink3);
+  }
+
+  /* ---------- 2 질문 ---------- */
+  .qgrid{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--s) * 1.0);}
+  @media (max-aspect-ratio:1/1){ .qgrid{grid-template-columns:1fr;} }
+  .qcard{display:flex;flex-direction:column;gap:calc(var(--s) * 0.5);}
+  .qcard .q{font-size:clamp(16px,calc(var(--s) * 2.15),52px);font-weight:900;line-height:1.3;letter-spacing:-.02em;}
+  .qcard .a{font-size:clamp(12px,calc(var(--s) * 1.25),29px);font-weight:700;color:var(--ink2);}
+  .qmark{
+    width:calc(var(--s) * 2.6);height:calc(var(--s) * 2.6);min-width:40px;min-height:40px;
+    border-radius:50%;background:var(--orange);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-size:clamp(18px,calc(var(--s) * 1.7),40px);font-weight:900;
+  }
+  .two{display:flex;flex-wrap:wrap;gap:calc(var(--s) * 0.6);align-items:center;}
+  .two .item{
+    display:inline-flex;align-items:center;gap:.5em;
+    background:var(--ink);color:var(--cream);border-radius:999px;
+    padding:.4em 1em;font-size:clamp(12px,calc(var(--s) * 1.3),30px);font-weight:800;
+  }
+  .two .item b{color:var(--orange-2);}
+
+  /* ---------- 3 통계 + 세 마디 ---------- */
+  .statband{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--s)*0.8);
+    background:var(--ink);color:var(--cream);border-radius:var(--radius);
+    padding:calc(var(--s)*0.95) calc(var(--s)*1.1);
+  }
+  @media (max-aspect-ratio:1/1){ .statband{grid-template-columns:1fr;padding:calc(var(--s)*0.65) calc(var(--s)*0.9);} }
+  .stat{display:flex;flex-direction:column;gap:.15em;}
+  .stat .v{font-size:clamp(21px,calc(var(--s) * 3.0),72px);font-weight:900;line-height:1.1;letter-spacing:-.02em;color:var(--orange-2);}
+  .stat .k{font-size:clamp(11px,calc(var(--s) * 1.05),24px);font-weight:700;color:#E7DDD3;}
+  .bubbles{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--s)*0.8);}
+  @media (max-aspect-ratio:1/1){ .bubbles{grid-template-columns:1fr;} }
+  .bubble{
+    position:relative;background:var(--paper);border:3px solid var(--ink);border-radius:var(--radius);
+    padding:calc(var(--s)*0.85) calc(var(--s)*0.9);
+    font-size:clamp(19px,calc(var(--s) * 2.5),60px);font-weight:900;line-height:1.2;letter-spacing:-.02em;
+    text-align:center;
+  }
+  .bubble .who{display:block;font-size:clamp(10px,calc(var(--s)*0.95),22px);font-weight:800;color:var(--ink3);margin-bottom:.25em;letter-spacing:.04em;}
+  .bubble.now{border-color:var(--orange);background:var(--orange-soft);}
+  .concl{
+    display:block;
+    font-size:clamp(14px,calc(var(--s) * 1.85),42px);font-weight:900;line-height:1.4;letter-spacing:-.02em;
+  }
+  .concl::before{content:"→ ";color:var(--orange);font-weight:900;}
+
+  /* ---------- 4 대처 1 ---------- */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--s)*0.8);}
+  @media (max-aspect-ratio:1/1){ .steps{grid-template-columns:1fr;} }
+  .step{display:flex;gap:.7em;align-items:flex-start;}
+  .step .n{
+    flex:0 0 auto;width:calc(var(--s)*2.0);height:calc(var(--s)*2.0);min-width:34px;min-height:34px;
+    border-radius:50%;background:var(--orange);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-size:clamp(14px,calc(var(--s)*1.3),30px);font-weight:900;
+  }
+  .step .t{font-size:clamp(13px,calc(var(--s) * 1.5),35px);font-weight:800;line-height:1.35;}
+  .step .t span{display:block;font-size:clamp(11px,calc(var(--s) * 1.1),25px);font-weight:600;color:var(--ink2);margin-top:.15em;}
+  .quote{
+    border-left:calc(var(--s)*0.32) solid var(--orange);
+    padding:calc(var(--s)*0.5) 0 calc(var(--s)*0.5) calc(var(--s)*0.85);
+    font-size:clamp(13px,calc(var(--s) * 1.42),33px);font-weight:800;line-height:1.5;
+  }
+  .quote .who{display:block;font-size:clamp(10px,calc(var(--s)*0.95),22px);color:var(--ink3);font-weight:800;margin-bottom:.2em;}
+  .stop{display:inline-flex;align-items:center;gap:.45em;color:var(--orange);font-weight:900;}
+  .stop::before{content:"✋";}
+
+  /* ---------- 5 두 경우 ---------- */
+  .casehd{display:flex;align-items:center;gap:.5em;font-size:clamp(13px,calc(var(--s)*1.55),36px);font-weight:900;line-height:1.3;}
+  .casehd .pill{background:var(--ink);color:var(--cream);border-radius:999px;padding:.15em .6em;font-size:clamp(10px,calc(var(--s)*1.0),23px);}
+  .sign{margin-top:.35em;font-size:clamp(12px,calc(var(--s)*1.34),31px);font-weight:700;color:var(--ink2);}
+
+  /* ---------- 6 112 ---------- */
+  .bignum{
+    font-size:clamp(64px,calc(var(--s) * 11),250px);font-weight:900;line-height:.92;
+    color:var(--orange);letter-spacing:-.05em;font-variant-numeric:tabular-nums;
+  }
+  .saybox{
+    background:var(--ink);color:var(--cream);border-radius:var(--radius);
+    padding:calc(var(--s)*1.0) calc(var(--s)*1.2);
+    font-size:clamp(15px,calc(var(--s) * 1.95),46px);font-weight:900;line-height:1.4;letter-spacing:-.01em;
+  }
+  .saybox b{color:var(--orange-2);}
+  .saybox .lbl{display:block;font-size:clamp(10px,calc(var(--s)*1.0),22px);color:#D9CFC4;font-weight:800;margin-bottom:.3em;letter-spacing:.06em;}
+
+  /* ---------- 7 영상 ---------- */
+  .vwrap{background:#141110;border-radius:calc(var(--s)*1.0);padding:calc(var(--s)*0.5);
+    box-shadow:0 calc(var(--s)*0.8) calc(var(--s)*2) rgba(43,36,32,.22);}
+  video#vid{display:block;width:100%;max-height:62vh;border-radius:16px;background:#000;}
+  .vlinks{display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--s)*0.55);}
+  .vlinks .lab{font-size:clamp(10px,calc(var(--s)*1.0),22px);font-weight:800;color:var(--ink3);}
+  .vlink{
+    display:inline-flex;align-items:center;gap:.4em;
+    border:2px solid var(--line);background:var(--paper);color:var(--ink);
+    border-radius:999px;padding:.28em .8em;text-decoration:none;
+    font-size:clamp(10px,calc(var(--s)*1.02),23px);font-weight:800;
+  }
+  .vlink:hover{border-color:var(--orange);color:var(--orange);}
+  .vlink span{color:var(--orange);font-weight:900;}
+
+  /* ---------- 8 영상 속 장면 ---------- */
+  .lines{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--s)*0.8);}
+  @media (max-aspect-ratio:1/1){ .lines{grid-template-columns:1fr;} }
+  .line{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    padding:calc(var(--s)*1.05) calc(var(--s)*1.0);display:flex;flex-direction:column;gap:.4em;
+    min-height:calc(var(--s)*12);justify-content:center;}
+  .line .who{font-size:clamp(10px,calc(var(--s)*0.95),22px);font-weight:800;color:var(--ink3);}
+  .line .txt{font-size:clamp(14px,calc(var(--s)*1.72),40px);font-weight:800;line-height:1.4;}
+  .line.liar{border-color:var(--orange-line);background:var(--orange-soft);}
+  .line.liar .who{color:var(--orange);}
+  @media (max-aspect-ratio:1/1){ .lines .line{min-height:0;} }
+
+  /* ---------- 9 안심차단 ---------- */
+  .chatbubble{
+    position:relative;background:var(--paper);border:3px solid var(--orange);
+    border-radius:calc(var(--s)*1.1);
+    padding:calc(var(--s)*1.0) calc(var(--s)*1.2);
+    font-size:clamp(16px,calc(var(--s)*2.15),52px);font-weight:900;line-height:1.3;letter-spacing:-.02em;
+  }
+  .chatbubble::after{content:"";position:absolute;left:calc(var(--s)*2);bottom:calc(var(--s)*-0.9);
+    width:calc(var(--s)*1.4);height:calc(var(--s)*1.4);background:var(--paper);
+    border-right:3px solid var(--orange);border-bottom:3px solid var(--orange);
+    transform:rotate(45deg);}
+  .inline3{display:flex;flex-wrap:wrap;gap:calc(var(--s)*0.5) calc(var(--s)*1.1);align-items:center;}
+
+  /* ---------- 10 구호 ---------- */
+  .s10{background:var(--ink);color:var(--cream);}
+  .s10 .kick{color:var(--orange-2);}
+  .s10 .kick::before{background:var(--orange-2);}
+  .s10 .sub{color:#CFC5BA;}
+  .chant{
+    display:flex;flex-wrap:wrap;align-items:baseline;gap:.25em .45em;
+    font-size:clamp(38px,calc(var(--s) * 7.0),170px);font-weight:900;line-height:1.08;letter-spacing:-.05em;
+  }
+  .chant .o{color:var(--orange-2);}
+  .s10 .hintline{font-size:clamp(13px,calc(var(--s)*1.5),35px);font-weight:700;color:#CFC5BA;}
+
+  /* ---------- 11 7단계 지도 ---------- */
+  .map{display:grid;grid-template-columns:repeat(7,1fr);gap:calc(var(--s)*0.5);}
+  @media (max-aspect-ratio:4/5){ .map{grid-template-columns:repeat(4,1fr);} }
+  @media (max-aspect-ratio:1/1){ .map{grid-template-columns:repeat(2,1fr);} }
+  .map .m{
+    background:var(--paper);border:2px solid var(--line);border-radius:calc(var(--s)*0.7);
+    padding:calc(var(--s)*0.6) calc(var(--s)*0.4);
+    text-align:center;display:flex;flex-direction:column;align-items:center;gap:.25em;
+  }
+  .map .m .n{font-size:clamp(11px,calc(var(--s)*1.0),23px);font-weight:900;color:var(--ink3);}
+  .map .m .t{font-size:clamp(11px,calc(var(--s)*1.15),26px);font-weight:800;line-height:1.25;}
+  .map .m.now{border-color:var(--orange);background:var(--orange);color:#fff;transform:translateY(calc(var(--s)*-0.15));box-shadow:0 calc(var(--s)*0.4) calc(var(--s)*1.1) rgba(232,93,4,.28);}
+  .map .m.now .n{color:#FFE2CF;}
+  .map .m.done{background:var(--orange-soft);border-color:var(--orange-line);}
+  .bigstep{
+    display:flex;align-items:center;gap:calc(var(--s)*0.9);flex-wrap:wrap;
+  }
+  .bigstep .badge{
+    background:var(--orange);color:#fff;border-radius:calc(var(--s)*0.6);
+    padding:.2em .7em;font-size:clamp(12px,calc(var(--s)*1.3),30px);font-weight:900;
+  }
+  .bigstep .txt{font-size:clamp(15px,calc(var(--s)*1.95),46px);font-weight:900;line-height:1.35;letter-spacing:-.02em;}
+
+  /* ---------- 12~17 단계 ---------- */
+  .stage{display:flex;align-items:center;gap:calc(var(--s)*1.6);flex-wrap:wrap;}
+  .stage .art{
+    flex:0 0 auto;width:calc(var(--s)*12);height:calc(var(--s)*12);min-width:120px;min-height:120px;
+    border-radius:calc(var(--s)*1.2);background:var(--paper);border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 calc(var(--s)*0.5) calc(var(--s)*1.4) rgba(96,70,45,.07);
+  }
+  .stage .art svg{width:62%;height:62%;}
+  .stage .say{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:calc(var(--s)*0.7);}
+  .say .line1{font-size:clamp(16px,calc(var(--s)*2.25),54px);font-weight:900;line-height:1.3;letter-spacing:-.025em;}
+  .say .line2{font-size:clamp(12px,calc(var(--s)*1.35),32px);font-weight:700;color:var(--ink2);line-height:1.5;}
+  .warn{
+    display:flex;align-items:center;gap:.5em;
+    background:var(--orange-soft);border:2px solid var(--orange-line);border-radius:999px;
+    padding:.32em .9em;font-size:clamp(11px,calc(var(--s)*1.1),26px);font-weight:800;color:#8A3300;
+    width:fit-content;
+  }
+  .icons3{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--s)*0.8);}
+  @media (max-aspect-ratio:1/1){ .icons3{grid-template-columns:1fr;} }
+  .icard{display:flex;flex-direction:column;align-items:center;gap:.35em;text-align:center;
+    background:var(--paper);border:2px solid var(--line);border-radius:var(--radius);
+    padding:calc(var(--s)*0.8) calc(var(--s)*0.6);}
+  .icard svg{width:calc(var(--s)*3.6);height:calc(var(--s)*3.6);min-width:44px;min-height:44px;}
+  .icard .n{font-size:clamp(11px,calc(var(--s)*1.02),23px);font-weight:900;color:var(--orange);}
+  .icard .t{font-size:clamp(12px,calc(var(--s)*1.25),29px);font-weight:800;line-height:1.3;}
+  .icard .d{font-size:clamp(10px,calc(var(--s)*1.0),23px);font-weight:600;color:var(--ink2);}
+
+  /* 노란 On 목업 */
+  .toggle{display:flex;align-items:center;gap:.6em;}
+  .sw{width:calc(var(--s)*4.2);height:calc(var(--s)*2.2);min-width:64px;min-height:34px;border-radius:999px;
+    background:#FFC400;position:relative;box-shadow:inset 0 0 calc(var(--s)*0.5) rgba(0,0,0,.08);}
+  .sw::after{content:"";position:absolute;top:10%;right:6%;width:40%;height:80%;border-radius:50%;background:#fff;}
+  .sw.off{background:#CFC5BA;}
+  .sw.off::after{right:54%;}
+  .swlab{font-size:clamp(13px,calc(var(--s)*1.35),32px);font-weight:900;}
+  .swlab small{display:block;font-size:clamp(10px,calc(var(--s)*0.95),22px);font-weight:700;color:var(--ink2);}
+
+  /* 막대기 목업 */
+  .sliders{display:flex;flex-direction:column;gap:calc(var(--s)*0.55);}
+  .slider{display:grid;grid-template-columns:7.2em 1fr auto;align-items:center;gap:.7em;
+    font-size:clamp(11px,calc(var(--s)*1.15),26px);font-weight:800;}
+  .slider .track{position:relative;height:calc(var(--s)*0.55);min-height:8px;background:#EDE4D8;border-radius:999px;}
+  .slider .fill{position:absolute;left:0;top:0;bottom:0;background:var(--orange);border-radius:999px;}
+  .slider .fill.soft{background:#F0A66F;}
+  .slider .val{color:var(--orange);font-weight:900;min-width:2.2em;text-align:right;}
+
+  /* 막대기 비교 목업 */
+  .cmp{display:flex;flex-direction:column;gap:calc(var(--s)*0.5);}
+  .cmprow{display:flex;align-items:center;gap:.7em;}
+  .cmprow b{flex:0 0 1.4em;text-align:right;color:var(--orange);font-weight:900;
+    font-size:clamp(13px,calc(var(--s)*1.45),34px);line-height:1;}
+  .cmprow .track{flex:1 1 auto;height:calc(var(--s)*0.95);min-height:12px;background:#EDE4D8;border-radius:999px;overflow:hidden;}
+  .cmprow .track i{display:block;height:100%;background:var(--orange);border-radius:999px;}
+
+  /* 찰칵 */
+  .shutter{
+    width:calc(var(--s)*6.4);height:calc(var(--s)*6.4);min-width:76px;min-height:76px;border-radius:50%;
+    background:var(--paper);border:calc(var(--s)*0.35) solid #E9E1D6;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .shutter i{display:block;width:74%;height:74%;border-radius:50%;background:var(--paper);border:3px solid #DCD2C5;}
+
+  /* ---------- 18 정리 ---------- */
+  .twocards{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--s)*1.0);}
+  @media (max-aspect-ratio:1/1){ .twocards{grid-template-columns:1fr;} }
+  .bigcard{display:flex;flex-direction:column;gap:calc(var(--s)*0.55);
+    background:var(--paper);border:2px solid var(--line);border-radius:var(--radius);
+    padding:calc(var(--s)*1.1) calc(var(--s)*1.2);}
+  .bigcard .h{display:flex;align-items:center;gap:.5em;font-size:clamp(12px,calc(var(--s)*1.25),29px);font-weight:900;color:var(--orange);}
+  .bigcard .h .n{width:1.6em;height:1.6em;border-radius:50%;background:var(--orange);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.85em;}
+  .bigcard .b{font-size:clamp(14px,calc(var(--s)*1.72),40px);font-weight:900;line-height:1.35;letter-spacing:-.02em;}
+  .bigcard .s{font-size:clamp(11px,calc(var(--s)*1.1),26px);font-weight:700;color:var(--ink2);line-height:1.5;}
+
+  /* ---------- 19 돋보기 ---------- */
+  .magni{display:flex;align-items:center;gap:calc(var(--s)*1.2);flex-wrap:wrap;}
+  .thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--s)*0.7);flex:1 1 320px;}
+  @media (max-aspect-ratio:1/1){ .thumbs{grid-template-columns:1fr;} }
+  .thumb{background:var(--paper);border:2px dashed var(--orange-line);border-radius:var(--radius);
+    padding:calc(var(--s)*0.7);text-align:center;display:flex;flex-direction:column;gap:.3em;align-items:center;}
+  .thumb svg{width:calc(var(--s)*2.6);height:calc(var(--s)*2.6);min-width:34px;min-height:34px;}
+  .thumb .t{font-size:clamp(11px,calc(var(--s)*1.1),26px);font-weight:800;}
+
+  /* ---------- 조작 막대 ---------- */
+  .bar{
+    position:fixed;left:0;right:0;bottom:0;height:var(--bar);z-index:40;
+    display:flex;align-items:center;justify-content:space-between;gap:.6em;
+    padding:0 clamp(10px,2.2vw,28px);
+    background:rgba(250,247,242,.94);
+    border-top:1px solid var(--line);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  }
+  .bar .counter{
+    font-size:clamp(12px,calc(var(--s)*1.05),24px);font-weight:900;color:var(--ink2);
+    font-variant-numeric:tabular-nums;min-width:5.2em;
+  }
+  .bar .mid{display:flex;align-items:center;gap:.5em;}
+  .btn{
+    -webkit-appearance:none;appearance:none;border:0;cursor:pointer;
+    background:var(--ink);color:var(--cream);
+    border-radius:999px;padding:.55em 1.05em;
+    font-family:inherit;font-size:clamp(12px,calc(var(--s)*1.08),25px);font-weight:800;
+    display:inline-flex;align-items:center;gap:.4em;line-height:1;
+    min-height:44px;transition:transform .08s ease,background .15s ease;
+  }
+  .btn:active{transform:translateY(1px);}
+  .btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);}
+  .btn.ghost:hover{border-color:var(--orange);color:var(--orange);}
+  .btn.primary{background:var(--orange);}
+  .btn.primary:hover{background:#D25303;}
+  .btn[aria-pressed="true"]{background:var(--orange);color:#fff;}
+  .btn:disabled{opacity:.35;cursor:default;}
+  .bar .right{display:flex;align-items:center;gap:.5em;}
+  .pbar{position:fixed;left:0;top:0;height:4px;background:transparent;z-index:41;width:100%;}
+  .pbar i{display:block;height:100%;width:0;background:var(--orange);transition:width .2s ease;}
+
+
+  @media (max-width:560px){
+    .btn{padding:.5em .75em;gap:.25em;}
+    .bar .counter{min-width:3.4em;}
+  }
+
+  @media print{
+    .bar,.pbar{display:none !important;}
+    .slide{position:static;visibility:visible;opacity:1;page-break-after:always;height:100vh;}
+  }
+</style>
+</head>
+<body>
+
+<div class="pbar"><i id="bar"></i></div>
+
+<main id="deck">
+
+  <!-- ============ 1 표지 ============ -->
+  <section class="slide s1 on">
+    <div class="inner">
+      <p class="kick">2026. 12. 11. 금요일 · 동래구청 2층 · 10분 시연</p>
+      <h1 class="title">끊고, 확인하고,<br><span class="num">112</span></h1>
+      <p class="lead">보이스피싱 예방 10분 &nbsp;+&nbsp; 카메라 얼굴 보정 7단계</p>
+      <div class="chips">
+        <span class="chip"><i>①</i> 내 돈 지키는 방법</span>
+        <span class="chip"><i>②</i> 내 사진 예쁘게 찍는 방법</span>
+      </div>
+      <div class="foot">
+        <span class="brand">스마트폰 강사 황영숙</span>
+        <span class="when">스마트폰 문해교육 7회차</span>
+      </div>
+      <p class="hint">화면 넘기기 : → ← 또는 스페이스 · 전체화면 F</p>
+    </div>
+  </section>
+
+  <!-- ============ 2 질문 ============ -->
+  <section class="slide s2">
+    <div class="inner">
+      <header class="hd">
+        <p class="kick">들어가기 · 먼저 여쭤볼게요</p>
+        <h1>이런 연락, <em>받아 보셨죠?</em></h1>
+      </header>
+      <div class="bd">
+        <div class="qgrid">
+          <div class="card qcard">
+            <div class="qmark">?</div>
+            <p class="q">모르는 번호로 전화가 오면,<br>받으세요? 안 받으세요?</p>
+            <p class="a">손을 들어 보시고, 3초 기다려 주세요.</p>
+          </div>
+          <div class="card qcard">
+            <div class="qmark">?</div>
+            <p class="q">“엄마, 나 폰이 고장 났어”<br>이런 문자, 받아 보셨나요?</p>
+            <p class="a">네, 많으시죠. 저도 그 문자를 받으면 가슴이 철렁합니다.</p>
+          </div>
+        </div>
+        <div>
+          <p class="sub">오늘 이 10분만 따라오시면 — 두 가지를 들고 가십니다.</p>
+          <div class="two" style="margin-top:.6em">
+            <span class="item"><b>①</b> 사기 전화, 웃으면서 끊기</span>
+            <span class="item"><b>②</b> 10년은 젊어 보이는 사진 한 장</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3 세 마디 + 숫자 ============ -->
+  <section class="slide s3">
+    <div class="inner">
+      <header class="hd">
+        <p class="kick">1부 · 보이스피싱 예방</p>
+        <h1>사기꾼이 하는 말은 <em>정해져 있습니다</em></h1>
+      </header>
+      <div class="bd">
+        <div class="statband">
+          <div class="stat"><span class="v">7,294건</span><span class="k">2025년 60대 이상 피해</span></div>
+          <div class="stat"><span class="v">세 건 중 한 건</span><span class="k">보이스피싱 피해 전체의 31.2%</span></div>
+          <div class="stat"><span class="v">5,384만 원</span><span class="k">한 번 걸리면, 건당 평균</span></div>
+        </div>
+        <div class="bubbles">
+          <div class="bubble"><span class="who">사기꾼 1</span>“급해요!”</div>
+          <div class="bubble"><span class="who">사기꾼 2</span>“돈 주세요!”</div>
+          <div class="bubble"><span class="who">사기꾼 3</span>“쉿, 비밀!”</div>
+        </div>
+        <p class="concl">하나라도 들리면, <span class="hl">끊으시면 됩니다.</span> 예의 차리지 않으셔도 돼요.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4 대처 1 ============ -->
+  <section class="slide s4">
+    <div class="inner">
+      <header class="hd">
+        <p class="kick">대처 1 · 가장 먼저</p>
+        <h1>끊고, <em>내가 저장한 가족 번호</em>로</h1>
+      </header>
+      <div class="bd">
+        <div class="steps">
+          <div class="step"><span class="n">1</span><span class="t">끊기<span>일단 끊으면 절반은 끝</span></span></div>
+          <div class="step"><span class="n">2</span><span class="t">연락처에서 ‘아들’·‘딸’ 찾기<span>문자에 적힌 번호는 절대 누르지 않기</span></span></div>
+          <div class="step"><span class="n">3</span><span class="t">초록 버튼으로 직접 걸기<span>내가 저장한 이름으로</span></span></div>
+        </div>
+        <div class="card warm">
+          <p class="quote"><span class="who">요즘 많이 오는 전화 · 주민센터 사칭</span>“○○동 주민센터인데요, 누가 선생님 신분증하고 위임장을 들고 등본을 떼러 왔다가 도망갔어요.”</p>
+          <p class="sm" style="margin-top:.45em">겁을 주기 전에 <b>나를 지켜 주는 친절한 직원</b>처럼 다가옵니다. 그리고는 “신용정보원에 신고하세요” 하면서 <b>번호를 불러 줍니다.</b></p>
+          <p style="margin-top:.45em"><span class="stop">불러 준 번호로 거는 순간, 상대는 다 사기범입니다.</span></p>
+          <p style="margin-top:.35em;font-size:clamp(12px,calc(var(--s)*1.34),32px);font-weight:700">신용정보원 · 금감원 · 검찰 · 은행 지점장 — <b>이름만 바뀝니다.</b></p>
+          <p style="font-size:clamp(12px,calc(var(--s)*1.34),32px);font-weight:700">끊고 <span class="hl">110</span>, 또는 내가 직접 찾은 주민센터 번호로 확인.</p>
+          <p style="font-size:clamp(12px,calc(var(--s)*1.34),32px);font-weight:900">“가족에게도 알리지 말라” → <span class="hl">100% 사기</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5 대처 2 ============ -->
+  <section class="slide s5">
+    <div class="inner">
+      <header class="hd">
+        <p class="kick">대처 2 · 파란 글씨를 눌렀다면</p>
+        <h1>닫으면 끝, <em>설치했다면 다른 폰</em></h1>
+      </header>
+      <div class="bd">
+        <div class="row" style="flex-wrap:wrap">
+          <div class="card col">
+            <p class="casehd"><span class="pill">경우 1</span> 화면만 열렸다</p>
+            <p class="b" style="font-size:clamp(15px,calc(var(--s)*1.95),46px);font-weight:900;line-height:1.35">바로 창을 닫으세요.</p>
+            <p class="sign">뒤로 가기, 아니면 홈 버튼 — <b>이게 전부입니다.</b><br>아무것도 입력하지 마세요.</p>
+          </div>
+          <div class="card col warm">
+            <p class="casehd"><span class="pill">경우 2</span> 앱을 설치했다 · 비밀번호를 입력했다</p>
+            <p class="b" style="font-size:clamp(15px,calc(var(--s)*1.95),46px);font-weight:900;line-height:1.35">① 전원을 끄세요.<br>② <span class="hl">다른 폰</span>으로 112.</p>
+            <p class="sign">내 폰이 아니라 <b>다른 폰</b>입니다. 가족 폰, 옆집 폰이라도 좋습니다.</p>
+          </div>
+        </div>
+        <p class="concl">설치했거나 비밀번호를 넣었다면, 그 폰은 <span class="hl">이미 넘어간 폰</span>입니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6 대처 3 ============ -->
+  <section class="slide s6">
+    <div class="inner">
+      <header class="hd">
+        <p class="kick">대처 3 · 제일 중요합니다</p>
+        <h1>돈을 보냈다면, <em>부끄러워 말고</em></h1>
+      </header>
+      <div class="bd">
+        <div class="row" style="flex-wrap:wrap;align-items:center">
+          <div style="flex:0 0 auto">
+            <p class="sm" style="margin-bottom:.1em">바로 이 번호로</p>
+            <p class="bignum">112</p>
+          </div>
+          <div class="col" style="min-width:260px">
+            <div class="saybox"><span class="lbl">전화해서 이 한 마디만</span>“보이스피싱이에요!<br><b>지급정지</b> 해 주세요!”</div>
+            <p>이 한 마디면 <b>돈이 더 빠져나가지 않습니다.</b> 빠를수록 좋습니다.</p>
+          </div>
+        </div>
+        <div class="card">
+          <p style="font-weight:900">부끄러워하지 마세요. <span class="hl">사기꾼이 나쁜 거지, 내가 잘못한 게 아닙니다.</span></p>
+          <p class="sm" style="margin-top:.4em">1394는 경찰 안내 번호인데, 외우실 필요 없습니다. 급할 때는 112 하나면 됩니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 7 영상 ============ -->
+  <section class="slide s7">
+    <div class="inner">
+      <header class="hd">
+        <p class="kick">24초 영상 · 카드 배송 사칭</p>
+        <h1>말로만 들으면 모르시죠, <em>실제로 이렇게 옵니다</em></h1>
+      </header>
+      <div class="bd">
+        <div class="vwrap">
+          <video id="vid" controls playsinline preload="metadata" src="보이스피싱_대화_PPT용.mp4" style="width:100%;max-height:62vh;border-radius:16px;"></video>
+        </div>
+        <div class="vlinks">
+          <span class="lab">영상이 안 열리면(인터넷 될 때) →</span>
+          <a class="vlink" href="https://www.youtube.com/watch?v=rwIhVhakRHU" target="_blank" rel="noopener"><span>▶</span> 경찰청 · 보이스피싱범 실제 목소리</a>
+          <a class="vlink" href="https://www.youtube.com/watch?v=19nj1XPYa2U" target="_blank" rel="noopener"><span>▶</span> 경찰청 · 기관 사칭형</a>
+          <span class="sm">영상은 끝까지 함께 보고, 말하지 않습니다.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 8 영상 속 장면 ============ -->
+  <section class="slide s8">
+    <div class="inner">
+      <header class="hd">
+        <p class="kick">영상 속 그 장면</p>
+        <h1>신청한 적 없는데, <em>링크를 보냅니다</em></h1>
+      </header>
+      <div class="bd">
+        <div class="lines">
+          <div class="line liar"><span class="who">사기꾼</span><span class="txt">“어머니, 카드 배송인데요.<br>지금 댁에 계세요?”</span></div>
+          <div class="line liar"><span class="who">사기꾼</span><span class="txt">“명의 도용인가 봐요!<br>이 번호로 얼른 전화하세요.”</span></div>
+          <div class="line liar"><span class="who">가짜 상담센터</span><span class="txt">“보내 드리는 앱부터<br>깔아 주세요.”</span></div>
+        </div>
+        <p class="concl">문자에 있는 <span class="hl">번호 · 링크 · 파란 글씨</span>, 하나도 누르지 마세요.</p>
+        <p class="sm">영상 속 할머니처럼 — “앱이요? 됐어요! 카드회사에는 내가 직접 걸게요.”</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 9 안심차단 ============ -->
+  <section class="slide s9">
+    <div class="inner">
+      <header class="hd">
+        <p class="kick">미리 막기 · 시간 되실 때 한 번만</p>
+        <h1>은행 창구에서 <em>“안심차단”</em></h1>
+      </header>
+      <div class="bd">
+        <div class="chatbubble">“안심차단 신청해 주세요!”</div>
+        <div class="inline3">
+          <p><b>①</b> 신분증 챙겨서</p>
+          <p><b>②</b> 은행 창구에서 이 한 마디</p>
+          <p><b>③</b> 풀 때도 창구에서</p>
+        </div>
+        <div class="card warm">
+          <p>누가 내 이름으로 <b>대출을 받거나 통장을 만드는 것</b>을 막아 줍니다.</p>
+          <p class="sm" style="margin-top:.35em">휴대폰으로는 안 되고, <b>창구에서 신분증</b>을 보여야 합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 10 구호 ============ -->
+  <section class="slide s10">
+    <div class="inner">
+      <p class="kick">다 같이, 크게</p>
+      <div class="bd" style="gap:calc(var(--s)*1.2)">
+        <div class="chant">끊고! <span class="o">확인하고!</span> <span class="o">112!</span></div>
+        <p class="hintline">이 한 마디만 기억하세요.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 11 얼굴 보정 7단계 지도 + 1단계 ============ -->
+  <section class="slide s11">
+    <div class="inner">
+      <header class="hd">
+        <p class="kick">2부 · 카메라 얼굴 보정 7단계</p>
+        <h1>이제, <em>예쁜 사진 한 장</em> 찍고 가실 겁니다</h1>
+      </header>
+      <div class="bd">
+        <div class="map">
+          <div class="m now"><span class="n">1</span><span class="t">액정<br>닦기</span></div>
+          <div class="m"><span class="n">2</span><span class="t">카메라<br>켜기</span></div>
+          <div class="m"><span class="n">3</span><span class="t">돌리기<br>(내 얼굴)</span></div>
+          <div class="m"><span class="n">4</span><span class="t">보정<br>아이콘</span></div>
+          <div class="m"><span class="n">5</span><span class="t">노란<br>On</span></div>
+          <div class="m"><span class="n">6</span><span class="t">막대기<br>3·5·8</span></div>
+          <div class="m"><span class="n">7</span><span class="t">찰칵<br>촬영</span></div>
+        </div>
+        <div class="bigstep"><span class="badge">1단계 · 액정 닦기</span><span class="txt">다이소 1,000원 렌즈 클리너, <em class="hl">한 번만 살짝</em></span></div>
+        <p class="sm">손때가 묻으면 사진이 뿌옇게 나옵니다. 너무 세게 여러 번 닦으면 액정 코팅이 벗겨지니, 한 번만 살짝요.</p>
+        <p class="sm">화면 보시고, 제 폰 보시고, 그대로 한 번씩만 해 보세요.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 12 2단계 카메라 ============ -->
+  <section class="slide s12">
+    <div class="inner">
+      <header class="hd">
+        <p class="kick">2단계 · 6:10~6:30</p>
+        <h1>카메라를 <em>켜 주세요</em></h1>
+      </header>
+      <div class="bd">
+        <div class="stage">
+          <div class="art">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#E85D04" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.6a1.5 1.5 0 0 0 1.2-.6l.9-1.2A1.5 1.5 0 0 1 10.4 3.6h3.2a1.5 1.5 0 0 1 1.2.6l.9 1.2a1.5 1.5 0 0 0 1.2.6h1.6A2.5 2.5 0 0 1 21 8.5v9A2.5 2.5 0 0 1 18.5 20h-13A2.5 2.5 0 0 1 3 17.5z"/>
+              <circle cx="12" cy="13" r="3.6"/>
+            </svg>
+          </div>
+          <div class="say">
+            <p class="line1">바탕화면에서 <em class="hl">카메라 모양</em>을 누르세요.</p>
+            <p class="line2">켜지셨어요? 안 켜진 분은 옆자리끼리 서로 봐 주세요.</p>
+            <span class="warn">카메라가 안 보이면, 첫 화면을 왼쪽으로 한 번 넘겨 보세요</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 13 3단계 돌리기 ============ -->
+  <section class="slide s13">
+    <div class="inner">
+      <header class="hd">
+        <p class="kick">3단계 · 6:30~6:50</p>
+        <h1>돌리기 버튼으로 <em>내 얼굴</em>을</h1>
+      </header>
+      <div class="bd">
+        <div class="stage">
+          <div class="art">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#E85D04" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 11a8 8 0 0 0-13.7-5.3L3 9"/>
+              <path d="M3 4.5V9h4.5"/>
+              <path d="M4 13a8 8 0 0 0 13.7 5.3L21 15"/>
+              <path d="M21 19.5V15h-4.5"/>
+            </svg>
+          </div>
+          <div class="say">
+            <p class="line1">돌리기 버튼을 누르면<br><em class="hl">내 얼굴</em>이 나옵니다.</p>
+            <p class="line2">내 얼굴이 나오면 <b>성공!</b> 다 같이 자기 얼굴 보며 한 번 웃어 볼까요?</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 14 4단계 아이콘 ============ -->
+  <section class="slide s14">
+    <div class="inner">
+      <header class="hd">
+        <p class="kick">4단계 · 6:50~7:50 · 여기가 제일 어렵습니다</p>
+        <h1>예쁘게 해 주는 <em>아이콘</em> 찾기</h1>
+      </header>
+      <div class="bd">
+        <div class="icons3">
+          <div class="icard">
+            <svg viewBox="0 0 48 48" fill="none" stroke="#2B2420" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="24" cy="24" r="17"/>
+              <circle cx="18" cy="20" r="1.6" fill="#2B2420" stroke="none"/>
+              <circle cx="30" cy="20" r="1.6" fill="#2B2420" stroke="none"/>
+              <path d="M16 29c2.4 3.2 5.2 4.8 8 4.8s5.6-1.6 8-4.8"/>
+            </svg>
+            <span class="n">요즘 폰 ①</span>
+            <span class="t">위쪽에 ‘웃는 얼굴’</span>
+            <span class="d">화면 위쪽 구석</span>
+          </div>
+          <div class="icard">
+            <svg viewBox="0 0 48 48" fill="#2B2420" aria-hidden="true">
+              <circle cx="16" cy="16" r="3.2"/><circle cx="32" cy="16" r="3.2"/>
+              <circle cx="16" cy="32" r="3.2"/><circle cx="32" cy="32" r="3.2"/>
+            </svg>
+            <span class="n">요즘 폰 ②</span>
+            <span class="t">오른쪽에 ‘점 네 개’</span>
+            <span class="d">화면 오른쪽 위</span>
+          </div>
+          <div class="icard">
+            <svg viewBox="0 0 48 48" fill="none" stroke="#2B2420" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <path d="M30 8l2.6 5.4L38 16l-5.4 2.6L30 24l-2.6-5.4L22 16l5.4-2.6z"/>
+              <path d="M14 22l1.8 3.7L19.5 27l-3.7 1.8L14 32.5l-1.8-3.7L8.5 27l3.7-1.3z"/>
+              <path d="M26 34v8M22 38h8"/>
+            </svg>
+            <span class="n">옛날 폰</span>
+            <span class="t">‘요술봉’ → ‘얼굴’</span>
+            <span class="d">누르고 얼굴 칸 찾기</span>
+          </div>
+        </div>
+        <span class="warn" style="margin-top:calc(var(--s)*0.3)">못 찾으시겠으면, 손 들어 주세요. 한 분씩 도와 드립니다.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 15 5·6단계 ============ -->
+  <section class="slide s15">
+    <div class="inner">
+      <header class="hd">
+        <p class="kick">5단계 · 노란 On &nbsp;|&nbsp; 6단계 · 막대기</p>
+        <h1>노란불이 들어오면, <em>보정이 켜진 것</em></h1>
+      </header>
+      <div class="bd">
+        <div class="twocards">
+          <div class="bigcard">
+            <p class="h"><span class="n">5</span> 노란 On 켜기</p>
+            <div class="toggle" style="margin:.15em 0 .1em">
+              <span class="sw" aria-hidden="true"></span>
+              <span class="swlab">아래 왼쪽<small>노란불이 들어오면 켜진 것</small></span>
+            </div>
+            <p class="s">꺼져 있으면 <b>한 번 눌러</b> 켜세요. 노란 On을 못 찾는 분이 많습니다.</p>
+          </div>
+          <div class="bigcard">
+            <p class="h"><span class="n">6</span> 막대기 · 제 폰으로 3 → 5 → 8</p>
+            <div class="cmp" style="margin:.2em 0 .15em">
+              <div class="cmprow"><b>3</b><span class="track"><i style="width:34%"></i></span></div>
+              <div class="cmprow"><b>5</b><span class="track"><i style="width:60%"></i></span></div>
+              <div class="cmprow"><b>8</b><span class="track"><i style="width:100%"></i></span></div>
+            </div>
+            <p class="s"><b>물방울 = 주름 · 반원 = 얼굴빛.</b> 턱선·눈은 0~2로 살짝만.</p>
+          </div>
+        </div>
+        <p class="concl">8까지 올리면 <span class="hl">딴 사람</span>입니다. 3에서 시작해 <span class="hl">티가 날 때까지</span>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 16 7단계 찰칵 ============ -->
+  <section class="slide s16">
+    <div class="inner">
+      <header class="hd">
+        <p class="kick">7단계 · 9:00~9:20</p>
+        <h1>웃으시고, <em>찰칵</em></h1>
+      </header>
+      <div class="bd">
+        <div class="stage">
+          <div class="art">
+            <div class="shutter"><i></i></div>
+          </div>
+          <div class="say">
+            <p class="line1">하얀 동그란 버튼을 누르세요.</p>
+            <p class="line2">방금 찍은 사진은 <b>왼쪽 아래 동그란 미리보기</b>를 누르면 보실 수 있어요. 마음에 들면 한 장 더 찍으세요.</p>
+            <span class="warn">어머, 참 예쁘게 나왔습니다! 옆 분 사진도 같이 봐 드세요</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 17 사진은 가족에게만 ============ -->
+  <section class="slide s17">
+    <div class="inner">
+      <header class="hd">
+        <p class="kick">한 가지만 더</p>
+        <h1>찍은 사진은 <em>가족에게만</em></h1>
+      </header>
+      <div class="bd">
+        <div class="row" style="flex-wrap:wrap">
+          <div class="card col">
+            <p class="casehd" style="color:var(--green)">✔ 보내도 되는 곳</p>
+            <p style="font-size:clamp(15px,calc(var(--s)*2.0),46px);font-weight:900">가족 단톡방</p>
+            <p class="sm">우리 가족에게만 보여 주는 사진입니다.</p>
+          </div>
+          <div class="card col warm">
+            <p class="casehd" style="color:var(--orange)">✋ 끊으실 곳</p>
+            <p style="font-size:clamp(15px,calc(var(--s)*2.0),46px);font-weight:900">모르는 사람이<br>“사진 보내 달라”</p>
+            <p class="sm">그건 그냥 끊으시면 됩니다. 사진엔 <b>얼굴·집·가족</b>이 다 담겨 있습니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 18 정리 ============ -->
+  <section class="slide s18">
+    <div class="inner">
+      <header class="hd">
+        <p class="kick">정리 · 9:20~10:00</p>
+        <h1>오늘 배운 <em>두 가지</em></h1>
+      </header>
+      <div class="bd">
+        <div class="twocards">
+          <div class="bigcard">
+            <p class="h"><span class="n">1</span> 사기꾼의 세 마디</p>
+            <p class="b">“급해요 · 돈 주세요 · 쉿 비밀”<br>들으면 <span class="hl">끊고</span>, 저장한 번호로 <span class="hl">확인</span>하고, <span class="hl">112</span>.</p>
+          </div>
+          <div class="bigcard">
+            <p class="h"><span class="n">2</span> 내 사진 예쁘게</p>
+            <p class="b">액정 닦고 → 카메라 켜고 → 노란 On 켜고 → <span class="hl">막대기는 티가 날 때까지</span>.</p>
+          </div>
+        </div>
+        <p class="sm">이거면 오늘 다 배우신 겁니다. 손가락으로 하나, 둘 세어 보세요.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 19 돋보기 예고 ============ -->
+  <section class="slide s19">
+    <div class="inner">
+      <header class="hd">
+        <p class="kick">다음 시간 예고 · 9:40~10:00</p>
+        <h1>다음엔 <em>돋보기</em>입니다</h1>
+      </header>
+      <div class="bd">
+        <div class="magni">
+          <div class="thumbs">
+            <div class="thumb">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#E85D04" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 8h7M8.5 11.5h7M8.5 15h4"/>
+              </svg>
+              <span class="t">약봉투 글씨</span>
+            </div>
+            <div class="thumb">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#E85D04" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 12.5h8M8 16h5"/>
+              </svg>
+              <span class="t">식당 메뉴판</span>
+            </div>
+            <div class="thumb">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#E85D04" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/>
+              </svg>
+              <span class="t">설명서 · 안내문</span>
+            </div>
+          </div>
+          <div class="say">
+            <p class="line1">폰 카메라로 비추면<br><em class="hl">화면 가득 크게</em> 보여 줍니다.</p>
+            <p class="line2">안경 없이도 읽으실 수 있어요. 화면을 멈춰 두는 법도 같이 배웁니다.<br>오늘 쓰신 폰 그대로 가져오세요.</p>
+          </div>
+        </div>
+        <p class="concl">오늘 함께해 주셔서 고맙습니다. <span class="hl">안전하게, 예쁘게</span> 보내세요.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ 조작 막대 ============ -->
+<div class="bar">
+  <span class="counter" id="counter">1 / 19</span>
+  <div class="mid">
+    <button class="btn ghost" id="prev" type="button" aria-label="이전 슬라이드">← 이전</button>
+    <button class="btn primary" id="next" type="button" aria-label="다음 슬라이드">다음 →</button>
+  </div>
+  <div class="right">
+    <button class="btn" id="btnFs" type="button" aria-label="전체화면">전체화면</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+  var total = slides.length;
+  var idx = 0;
+
+  var counter = document.getElementById("counter");
+  var bar = document.getElementById("bar");
+  var btnPrev = document.getElementById("prev");
+  var btnNext = document.getElementById("next");
+  var btnFs = document.getElementById("btnFs");
+  var vid = document.getElementById("vid");
+
+  function clampIndex(n) {
+    if (isNaN(n)) return 0;
+    if (n < 0) return 0;
+    if (n > total - 1) return total - 1;
+    return n;
+  }
+
+
+  function show(n, silent) {
+    n = clampIndex(n);
+    slides[idx].classList.remove("on");
+    idx = n;
+    var cur = slides[idx];
+    cur.classList.add("on");
+    cur.scrollTop = 0;
+
+    if (vid) {
+      if (cur.contains(vid)) {
+        try { vid.currentTime = 0; } catch (e) {}
+        var p = vid.play();
+        if (p && typeof p.catch === "function") { p.catch(function () {}); }
+      } else {
+        try { vid.pause(); } catch (e) {}
+      }
+    }
+
+    counter.textContent = (idx + 1) + " / " + total;
+    bar.style.width = ((idx + 1) / total * 100) + "%";
+    btnPrev.disabled = idx === 0;
+    btnNext.disabled = idx === total - 1;
+    if (!silent) {
+      try { history.replaceState(null, "", "#" + (idx + 1)); } catch (e) {}
+    }
+  }
+
+  function next() { if (idx < total - 1) show(idx + 1); }
+  function prev() { if (idx > 0) show(idx - 1); }
+
+
+  function toggleFullscreen() {
+    var d = document, el = d.documentElement;
+    if (!d.fullscreenElement && !d.webkitFullscreenElement) {
+      var req = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+      if (req) {
+        var r = req.call(el);
+        if (r && typeof r.catch === "function") { r.catch(function () { alert("전체화면은 브라우저 화면에서 F11 키로도 켤 수 있습니다."); }); }
+      } else {
+        alert("이 브라우저에서는 F11 키를 눌러 주세요.");
+      }
+    } else {
+      if (d.exitFullscreen) { d.exitFullscreen(); }
+      else if (d.webkitExitFullscreen) { d.webkitExitFullscreen(); }
+    }
+  }
+
+  /* ----- 버튼 ----- */
+  function bind(btn, fn) {
+    if (!btn) return;
+    btn.addEventListener("click", function (e) {
+      e.preventDefault();
+      fn();
+      btn.blur();
+    });
+  }
+  bind(btnPrev, prev);
+  bind(btnNext, next);
+  bind(btnFs, toggleFullscreen);
+
+  /* ----- 키보드 ----- */
+  document.addEventListener("keydown", function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    var t = e.target;
+    var inField = t && t.closest && t.closest("input, textarea, select");
+    if (inField) return;
+    var onControl = t && t.closest && t.closest("button, a, video");
+    var k = e.key;
+
+    if (onControl && (k === " " || k === "Enter" || k === "Spacebar")) return;
+
+    if (k === "ArrowRight" || k === "ArrowDown" || k === "PageDown" || k === " " || k === "Spacebar" || k === "Enter") {
+      e.preventDefault(); next(); return;
+    }
+    if (k === "ArrowLeft" || k === "ArrowUp" || k === "PageUp" || k === "Backspace") {
+      e.preventDefault(); prev(); return;
+    }
+    if (k === "Home") { e.preventDefault(); show(0); return; }
+    if (k === "End") { e.preventDefault(); show(total - 1); return; }
+    if (k === "f" || k === "F") { e.preventDefault(); toggleFullscreen(); return; }
+  });
+
+  /* ----- 손가락 넘기기 ----- */
+  var tx = 0, ty = 0, ts = 0;
+  document.addEventListener("touchstart", function (e) {
+    if (e.target.closest && e.target.closest("video, .bar")) return;
+    var p = e.changedTouches[0];
+    tx = p.clientX; ty = p.clientY; ts = Date.now();
+  }, { passive: true });
+
+  document.addEventListener("touchend", function (e) {
+    if (e.target.closest && e.target.closest("video, .bar")) return;
+    var p = e.changedTouches[0];
+    var dx = p.clientX - tx;
+    var dy = p.clientY - ty;
+    if (Date.now() - ts > 800) return;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      if (dx < 0) next(); else prev();
+    }
+  }, { passive: true });
+
+  /* ----- 처음 위치 ----- */
+  var start = 0;
+  var h = (location.hash || "").replace("#", "");
+  if (h && !isNaN(parseInt(h, 10))) start = parseInt(h, 10) - 1;
+  show(start, true);
+
+  /* 주소 끝의 #7 처럼 번호를 바꾸면 그 쪽으로 이동 */
+  window.addEventListener("hashchange", function () {
+    var n = parseInt((location.hash || "").replace("#", ""), 10);
+    if (!isNaN(n) && (n - 1) !== idx) show(n - 1, true);
+  });
+
+  /* 영상이 준비되면 첫 프레임을 보여 주기 */
+  if (vid) {
+    vid.addEventListener("error", function () {
+      var box = vid.parentNode;
+      if (box && !document.getElementById("vidErr")) {
+        var d = document.createElement("p");
+        d.id = "vidErr";
+        d.style.cssText = "color:#FFD9C2;font-size:clamp(12px,2.2vmin,22px);font-weight:700;padding:14px 6px 4px;";
+        d.textContent = "영상 파일(보이스피싱_대화_PPT용.mp4)을 찾지 못했습니다. index.html과 같은 폴더에 함께 두었는지 확인해 주세요.";
+        box.appendChild(d);
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>
