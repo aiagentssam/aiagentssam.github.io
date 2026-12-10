@@ -353,9 +353,25 @@
   .pbox.g{background:#1E7A4F;}
   .pbox.r{background:var(--red);}
 
-  /* ================= 20. 끝 ================= */
-  .end{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:96px;font-weight:900;
-    color:#fff;letter-spacing:-.04em;}
+  /* ================= 20. 끝 · 다음 수업 예고 ================= */
+  .end-wrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:42px;padding:0 120px;}
+  .end-title{font-size:94px;font-weight:900;line-height:1.08;letter-spacing:-.045em;color:#fff;text-align:center;}
+  .end-title .pt{color:var(--yellow);}
+  .end-card{width:1140px;max-width:100%;background:rgba(255,255,255,0.08);
+    border:2px solid rgba(255,255,255,0.2);border-radius:30px;
+    padding:46px 60px 50px;box-shadow:0 20px 54px rgba(0,0,0,.30);}
+  .end-badge{display:inline-flex;align-items:center;gap:14px;background:var(--yellow);color:var(--ink);
+    border-radius:999px;padding:13px 32px;font-size:32px;font-weight:900;letter-spacing:-.01em;}
+  .end-badge .em{font-size:30px;line-height:1.25;}
+  .end-list{list-style:none;margin-top:34px;display:flex;flex-direction:column;gap:20px;}
+  .end-li{display:flex;align-items:center;gap:26px;background:rgba(255,255,255,0.09);
+    border:1px solid rgba(255,255,255,0.14);border-radius:20px;padding:20px 28px;}
+  .end-ico{width:88px;height:88px;border-radius:22px;background:rgba(255,255,255,0.12);
+    border:1px solid rgba(255,255,255,0.22);display:flex;align-items:center;justify-content:center;
+    font-size:46px;line-height:1;flex:0 0 auto;}
+  .end-tx{font-size:36px;font-weight:800;line-height:1.28;letter-spacing:-.022em;color:#fff;}
+  .end-tx b{color:var(--yellow);font-weight:900;}
 
   /* ---------- 조작 바 ---------- */
   #bar{
@@ -815,9 +831,24 @@
       </div>
     </section>
 
-    <!-- ===== 20 끝 ===== -->
+    <!-- ===== 20 끝 · 다음 수업 예고 ===== -->
     <section class="slide dark" data-n="20">
-      <div class="end">수고하셨습니다</div>
+      <div class="end-wrap">
+        <div class="end-title">수고하셨습니다<span class="pt">!</span></div>
+        <div class="end-card">
+          <div class="end-badge"><span class="em">📌</span>다음 수업 예고</div>
+          <ul class="end-list">
+            <li class="end-li">
+              <span class="end-ico">🔍</span>
+              <span class="end-tx">작은 글씨도 시원하게! <b>‘돋보기 기능’</b></span>
+            </li>
+            <li class="end-li">
+              <span class="end-ico">📱</span>
+              <span class="end-tx">내 폰을 깔끔하고 예쁘게! <b>‘홈 화면 꾸미기’</b></span>
+            </li>
+          </ul>
+        </div>
+      </div>
     </section>
 
   </div>
